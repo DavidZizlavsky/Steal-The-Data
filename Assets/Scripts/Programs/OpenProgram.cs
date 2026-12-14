@@ -1,0 +1,41 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class OpenProgram : MonoBehaviour
+{
+    private Program program;
+
+    public Button toggleBtn;
+    public Button closeBtn;
+
+    public Sprite maximazeTexture;
+    public Sprite minimazeTexture;
+
+    void Start()
+    {
+    }
+
+    void Update()
+    {
+        
+    }
+
+    public void ToggleProgram()
+    {
+        if (program == null) return;
+        program.Toggle();
+        UpdateToggleSprite();
+    }
+
+    public void UpdateToggleSprite()
+    {
+        if (program == null) return;
+        toggleBtn.image.sprite = program.IsMaximazed() ? minimazeTexture : maximazeTexture;
+    }
+
+    public void SetProgram(Program program)
+    {
+        this.program = program;
+        UpdateToggleSprite();
+    }
+}
