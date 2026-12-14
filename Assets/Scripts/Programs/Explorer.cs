@@ -2,15 +2,12 @@ using UnityEngine;
 
 public class Explorer : Program
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected override void OnOpen()
     {
-        
     }
 
-    // Update is called once per frame
-    void Update()
+    protected override void OnClose()
     {
-        
     }
+
 }

@@ -9,9 +9,9 @@ public abstract class Program : MonoBehaviour
 
     public GameObject screen;
 
-    public GameObject prefabParent;
-    public GameObject prefab;
-    private GameObject activePrefab;
+    public GameObject openPrefabParent;
+    public GameObject openPrefab;
+    private GameObject openActivePrefab;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,22 +26,30 @@ public abstract class Program : MonoBehaviour
         
     }
 
-    public void OnOpen()
+    public void Open()
     {
+        if (open) return;
+        OnOpen();
         open = true;
         maximazed = true;
-        activePrefab = Instantiate(prefab, prefabParent.transform);
-        OpenProgram openProgram = activePrefab.GetComponent<OpenProgram>();
+        screen.gameObject.SetActive(true);
+        openActivePrefab = Instantiate(openPrefab, openPrefabParent.transform);
+        OpenProgram openProgram = openActivePrefab.GetComponent<OpenProgram>();
         openProgram.SetProgram(this);
     }
 
-    public void OnClose()
+    public void Close()
     {
+        if (!open) return;
+        OnClose();
         open = false;
         maximazed = false;
         screen.gameObject.SetActive(false);
-        if(activePrefab != null) Destroy(activePrefab);
+        if(openActivePrefab != null) Destroy(openActivePrefab);
     }
+
+    protected abstract void OnOpen();
+    protected abstract void OnClose();
 
     public void Toggle()
     {

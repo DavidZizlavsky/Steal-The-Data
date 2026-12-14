@@ -16,6 +16,7 @@ public class Computer : MonoBehaviour
     void Start()
     {
         Instance = this;
+        availableRam = 8192; //8GB
         programs = new List<Program>();
     }
 
@@ -27,11 +28,17 @@ public class Computer : MonoBehaviour
 
     public void OpenProgram(Program program)
     {
+        if (program.IsOpen())
+        {
+            program.Toggle();
+            return;
+        }
+
         if (availableRam - usedRam >= program.requiredRam)
         {
             programs.Add(program);
             usedRam += program.requiredRam;
-            program.OnOpen();
+            program.Open();
         }
         else
         {
@@ -45,7 +52,7 @@ public class Computer : MonoBehaviour
         {
             programs.Remove(program);
             usedRam -= program.requiredRam;
-            program.OnClose();
+            program.Close();
         }
         else
         {
