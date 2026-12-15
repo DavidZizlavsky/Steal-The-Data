@@ -1,15 +1,20 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Computer : MonoBehaviour
 {
 
     public static Computer Instance;
 
+    private List<Program> programs; //Opened programs
+
     private long availableRam;
     private long usedRam;
 
-    private List<Program> programs; //Opened programs
+    public Slider slider;
+    public TMP_Text ramUsage;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -18,6 +23,7 @@ public class Computer : MonoBehaviour
         Instance = this;
         availableRam = 8192; //8GB
         programs = new List<Program>();
+        UpdateRam(0); //Init RAM usage display
     }
 
     // Update is called once per frame
@@ -37,7 +43,7 @@ public class Computer : MonoBehaviour
         if (availableRam - usedRam >= program.requiredRam)
         {
             programs.Add(program);
-            usedRam += program.requiredRam;
+            UpdateRam(program.requiredRam);
             program.Open();
         }
         else
@@ -51,7 +57,7 @@ public class Computer : MonoBehaviour
         if (programs.Contains(program))
         {
             programs.Remove(program);
-            usedRam -= program.requiredRam;
+            UpdateRam(-program.requiredRam);
             program.Close();
         }
         else
@@ -59,4 +65,15 @@ public class Computer : MonoBehaviour
             Debug.Log("Program is not currently open.");
         }
     }
+
+    private void UpdateRam(long value)
+    {
+        usedRam += value;
+        float usage = (float)usedRam / availableRam;
+        slider.value = usage;
+        int percentage = Mathf.RoundToInt(usage * 100);
+        ramUsage.text = $"{percentage}%";
+    }
+
+    public List<Program> GetPrograms() => programs;
 }

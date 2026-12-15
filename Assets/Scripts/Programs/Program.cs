@@ -11,6 +11,8 @@ public abstract class Program : MonoBehaviour
 
     public GameObject openPrefabParent;
     public GameObject openPrefab;
+
+    private OpenProgram openProgram; //OpenProgram instance can be null
     private GameObject openActivePrefab;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -34,7 +36,7 @@ public abstract class Program : MonoBehaviour
         maximazed = true;
         screen.gameObject.SetActive(true);
         openActivePrefab = Instantiate(openPrefab, openPrefabParent.transform);
-        OpenProgram openProgram = openActivePrefab.GetComponent<OpenProgram>();
+        openProgram = openActivePrefab.GetComponent<OpenProgram>();
         openProgram.SetProgram(this);
     }
 
@@ -46,6 +48,7 @@ public abstract class Program : MonoBehaviour
         maximazed = false;
         screen.gameObject.SetActive(false);
         if(openActivePrefab != null) Destroy(openActivePrefab);
+        openProgram = null;
     }
 
     protected abstract void OnOpen();
@@ -54,8 +57,15 @@ public abstract class Program : MonoBehaviour
     public void Toggle()
     {
         if (!open) return;
+
+        foreach (var item in Computer.Instance.GetPrograms())
+        {
+            if (item != null && item != this && item.IsOpen() && item.IsMaximazed()) item.Toggle(); //Minimize all other programs
+        }
+
         maximazed = !maximazed;
         screen.SetActive(maximazed);
+        if(openProgram != null) openProgram.UpdateToggleSprite();
     }
 
     public bool IsOpen() => open;
