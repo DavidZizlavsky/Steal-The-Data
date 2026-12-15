@@ -3,7 +3,10 @@ using UnityEngine;
 public abstract class Program : MonoBehaviour
 {
 
-    public long requiredRam; //in MB
+    public enum ProgramType { Explorer, Tasks, Tables, SwMarket, NetMap, Xtractor, Dkrpt}
+
+    public ProgramType type;
+    public int requiredRam; //in MB
     private bool open;
     private bool maximazed;
 
@@ -64,9 +67,11 @@ public abstract class Program : MonoBehaviour
         }
 
         maximazed = !maximazed;
+        if (maximazed) OnOpen();
         screen.SetActive(maximazed);
-        if(openProgram != null) openProgram.UpdateToggleSprite();
+        if (openProgram != null) openProgram.UpdateToggleSprite();
     }
+
 
     public bool IsOpen() => open;
     

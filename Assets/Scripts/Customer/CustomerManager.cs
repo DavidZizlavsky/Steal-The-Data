@@ -8,15 +8,45 @@ public class CustomerManager : MonoBehaviour
 
     private List<Customer> customers;
 
-    void Start()
+    public GameObject customerPrefab;
+
+    void Awake()
     {
         Instance = this;
+    }
+
+    void Start()
+    {
         customers = new List<Customer>();
+
+        for (int i = 0; i < 5; i++)
+        {
+            SpawnCustomer();
+        }
     }
 
     void Update()
     {
         
+    }
+
+    public void SpawnCustomer()
+    {
+        GameObject gameObject = Instantiate(customerPrefab);
+        Customer customer = gameObject.GetComponent<Customer>();
+        customers.Add(customer);
+    }
+
+    public Customer FindCustomerByIP(string ip)
+    {
+        Customer customer = null;
+        foreach (var item in customers)
+        {
+            if (!item.GetDeviceInfo().IpAddress.Equals(ip)) continue;
+            customer = item;
+        }
+
+        return customer;
     }
 
     public List<Customer> GetCustomers() => customers;

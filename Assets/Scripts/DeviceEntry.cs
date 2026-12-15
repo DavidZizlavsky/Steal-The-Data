@@ -30,7 +30,7 @@ public class DeviceEntry : MonoBehaviour
     {
         if (scanned) return;
         scanned = true;
-        nameText.text = customer.customerName;
+        nameText.text = customer.GetCustomerName();
     }
 
     public void SetCustomer(Customer customer)

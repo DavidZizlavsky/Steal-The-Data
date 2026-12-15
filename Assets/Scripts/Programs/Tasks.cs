@@ -1,14 +1,18 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Tasks : Program
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private List<Task> tasks;
+
+    public GameObject prefabParent;
+    public GameObject taskPrefab;
+
     void Start()
     {
-        
+        tasks = new List<Task>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         
@@ -16,10 +20,30 @@ public class Tasks : Program
 
     protected override void OnOpen()
     {
-
+        GenerateTasks();
     }
 
     protected override void OnClose()
     {
+        tasks.ForEach(task => Destroy(task.gameObject));
+    }
+
+    public void GenerateTasks()
+    {
+        tasks.ForEach(task =>
+        {
+            if (task != null) Destroy(task.gameObject);
+        });
+
+        tasks.Clear();
+
+        foreach (var customer in CustomerManager.Instance.GetCustomers())
+        {
+            if (Player.Instance.HasComletedTask(customer)) continue;
+            GameObject gameObjectTask = Instantiate(taskPrefab, prefabParent.transform);
+            Task task = gameObjectTask.GetComponent<Task>();
+            task.SetTarget(customer);
+            tasks.Add(task);
+        }
     }
 }

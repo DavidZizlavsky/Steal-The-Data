@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static Program;
 
 public class Computer : MonoBehaviour
 {
@@ -10,26 +11,67 @@ public class Computer : MonoBehaviour
 
     private List<Program> programs; //Opened programs
 
-    private long availableRam;
-    private long usedRam;
+    public int availableRam;
+    private int usedRam;
+
+    public float downloadTime; //Time to download folder of customer
+    public float decryptTime; //Time to download folder of customer
 
     public Slider slider;
     public TMP_Text ramUsage;
+    public Button homeBtn;
+    public Button exitBtn;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Instance = this;
-        availableRam = 8192; //8GB
+
+        availableRam = 4096; //4GB
+        downloadTime = 5.0f;
+        decryptTime = 8.0f;
+
         programs = new List<Program>();
         UpdateRam(0); //Init RAM usage display
+
+        homeBtn.onClick.AddListener(() =>
+        {
+            foreach (var program in programs)
+            {
+                if (!program.IsMaximazed()) continue;
+                program.Toggle();
+            }
+        });
     }
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    public bool IsSafe()
+    {
+        Tables tables = (Tables) GetProgram(ProgramType.Tables);
+        if (tables != null && tables.IsMaximazed()) return true;
+
+        foreach (var program in programs)
+        {
+            if (program.IsMaximazed()) return false;
+        }
+
+        return true;
+    }
+
+    public Program GetProgram(ProgramType type)
+    {
+        Program program = null;
+        foreach (var p in programs)
+        {
+            if (p.type == type) program = p;
+        }
+        return program;
     }
 
     public void OpenProgram(Program program)
@@ -66,7 +108,7 @@ public class Computer : MonoBehaviour
         }
     }
 
-    private void UpdateRam(long value)
+    private void UpdateRam(int value)
     {
         usedRam += value;
         float usage = (float)usedRam / availableRam;
@@ -75,5 +117,16 @@ public class Computer : MonoBehaviour
         ramUsage.text = $"{percentage}%";
     }
 
+    public void IncreaseRam(int amount)
+    {
+        availableRam += amount;
+        UpdateRam(0);
+    }
+
+    public void DecreaseDownloadTime(float time) => downloadTime -= time;
+    public void DecreaseDecryptTime(float time) => decryptTime -= time;
+
+
     public List<Program> GetPrograms() => programs;
+    public float GetDownloadSpeed() => downloadTime;
 }

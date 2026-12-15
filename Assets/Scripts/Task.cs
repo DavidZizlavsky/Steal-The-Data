@@ -1,16 +1,44 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Task : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    public TMP_Text targetName;
+    public TMP_Text desc;
+    public TMP_InputField input;
+    public TMP_Text inputText;
+    public Button submitBtn;
+    public TMP_Text reward;
+
     void Start()
+    {
+        input.onValueChanged.AddListener(value => submitBtn.interactable = !string.IsNullOrWhiteSpace(value));
+    }
+
+    void Update()
     {
         
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SetTarget(Customer target)
     {
-        
+        TaskInfo taskInfo = target.GetTaskInfo();
+
+        targetName.text = target.GetCustomerName();
+        desc.text = taskInfo.desc;
+        reward.text = "" + taskInfo.reward;
+
+        submitBtn.onClick.AddListener(() =>
+        {
+            if (taskInfo.IsCorrect(input.text))
+            {
+                //Reward player
+                Player.Instance.CompleteTask(target, taskInfo);
+                Destroy(gameObject);
+            }
+            else inputText.color = Color.red;
+        });
     }
 }

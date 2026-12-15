@@ -13,6 +13,12 @@ public class NetMap : Program
 
     protected override void OnOpen()
     {
+        if (updateCoroutine != null)
+        {
+            StopCoroutine(updateCoroutine);
+            updateCoroutine = null;
+        }
+
         RefreshCustomerList();
         updateCoroutine = StartCoroutine(UpdateCustomerList());
     }
@@ -28,7 +34,14 @@ public class NetMap : Program
 
     private void RefreshCustomerList()
     {
-        var customers = CustomerManager.Instance.GetCustomers();
+        var customers = new List<Customer>(CustomerManager.Instance.GetCustomers());
+
+        for (int i = customers.Count - 1; i > 0; i--)
+        {
+            int j = Random.Range(0, i + 1);
+            (customers[i], customers[j]) = (customers[j], customers[i]);
+        }
+
         var currentCustomers = new HashSet<Customer>(customers);
 
         List<Customer> removedCustomers = new();

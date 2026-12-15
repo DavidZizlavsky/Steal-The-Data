@@ -1,6 +1,8 @@
 using System;
 using System.Security.Cryptography;
+using UnityEngine;
 
+//AI: ChatGPT, prompt: Vygeneruj mi třídu, která bude vytvářet náhodné ip adresy mac addresy a název zaříze (vygeneruj 20 originálních názvů zařízeních)
 public class DeviceInfo
 {
     private static readonly string[] DeviceNames =
@@ -31,7 +33,7 @@ public class DeviceInfo
             rng.GetBytes(random);
         }
 
-        string name = DeviceNames[random[10] % DeviceNames.Length];
+        string name = DeviceNames[UnityEngine.Random.Range(0, DeviceNames.Length)];
 
         // Generate private IPv4 address
         string ipAddress;
