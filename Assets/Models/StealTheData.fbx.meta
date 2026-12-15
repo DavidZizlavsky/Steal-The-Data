@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: b883b39c98ed9a846b1b87059f2f967d
+guid: b2e90035e4e66c84880010087b219be7
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
@@ -127,6 +127,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Floor3
+    second: {fileID: 2100000, guid: e88e6d0a324b4ea439e486c1367cafea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Light
+    second: {fileID: 2100000, guid: fb1652b4bb64d3f4ea728f6f0ec23a45, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Muffin1
     second: {fileID: 2100000, guid: e119120f1d6ea5a429c588ac9ef9c41c, type: 2}
   - first:
@@ -149,6 +159,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Notebook3
     second: {fileID: 2100000, guid: bfb9f82a62bafd4479ac7452ebe66eb0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NotebookDisplay
+    second: {fileID: 2100000, guid: 9771c1dc97ac59147ae10150bda3076a, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -274,7 +289,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 0
+    generateSecondaryUV: 1
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1

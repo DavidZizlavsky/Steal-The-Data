@@ -1,0 +1,108 @@
+using System;
+using UnityEngine;
+using UnityEngine.AI;
+
+// AI: Uprav skript NPCWander tak, aby postava chodila jen tam, kam se jí řekne (veřejná metoda s parametrem Transform), jinak hrála Idle, a aby šel použít na různé postavy.
+
+/// <summary>
+/// Dovede postavu na zadané místo po NavMeshi. Sama od sebe nikam nechodí, bez cíle hraje Idle.
+/// Patří na stejný objekt jako NavMeshAgent. Model s Animatorem může být jeho child.
+/// Rychlost, zrychlení i vzdálenost zastavení se berou z NavMeshAgentu.
+/// </summary>
+[RequireComponent(typeof(NavMeshAgent))]
+public class NPCMovement : MonoBehaviour
+{
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+
+    [Tooltip("Jak daleko od cíle se smí hledat nejbližší místo na NavMeshi (v metrech).")]
+    [SerializeField, Min(0.1f)] private float targetSearchRadius = 4f;
+
+    [Header("Plynulost animace (sekundy)")]
+    [SerializeField, Min(0f)] private float startDamping = 0.1f;
+    [SerializeField, Min(0f)] private float stopDamping = 0.04f;
+
+    private NavMeshAgent agent;
+    private Animator animator;
+    private NavMeshPath path;
+
+    /// <summary>True, dokud je postava na cestě k cíli.</summary>
+    public bool IsMoving { get; private set; }
+
+    /// <summary>Zavolá se, když postava dojde do cíle. Při Stop() se nevolá.</summary>
+    public event Action Arrived;
+
+    private void Awake()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        animator = GetComponentInChildren<Animator>();
+        path = new NavMeshPath();
+    }
+
+    private void Update()
+    {
+        if (IsMoving && !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+        {
+            Stop();
+            Arrived?.Invoke();
+        }
+
+        UpdateAnimation();
+    }
+
+    /// <summary>
+    /// Pošle postavu na pozici, kterou má target v okamžiku zavolání.
+    /// Nové zavolání během chůze změní cíl.
+    /// </summary>
+    public void MoveTo(Transform target)
+    {
+        if (target == null)
+        {
+            Debug.LogWarning("NPCMovement: cíl není přiřazený.", this);
+            return;
+        }
+
+        if (!agent.isOnNavMesh)
+        {
+            Debug.LogWarning("NPCMovement: postava nestojí na NavMeshi.", this);
+            return;
+        }
+
+        if (!NavMesh.SamplePosition(target.position, out NavMeshHit hit, targetSearchRadius, agent.areaMask))
+        {
+            Debug.LogWarning($"NPCMovement: poblíž cíle '{target.name}' není NavMesh.", this);
+            return;
+        }
+
+        if (!agent.CalculatePath(hit.position, path) || path.status != NavMeshPathStatus.PathComplete)
+        {
+            Debug.LogWarning($"NPCMovement: k cíli '{target.name}' nevede cesta.", this);
+            return;
+        }
+
+        IsMoving = agent.SetPath(path);
+    }
+
+    /// <summary>Okamžitě zastaví postavu a přejde do Idle.</summary>
+    public void Stop()
+    {
+        IsMoving = false;
+
+        if (!agent.isOnNavMesh)
+            return;
+
+        agent.ResetPath();
+        agent.velocity = Vector3.zero;
+    }
+
+    private void UpdateAnimation()
+    {
+        if (animator == null)
+            return;
+
+        // Speed je podíl maximální rychlosti (0 = stojí, 1 = plná chůze),
+        // takže stejný Animator Controller funguje pro každou postavu a velikost.
+        float speed = IsMoving && agent.speed > 0f ? agent.velocity.magnitude / agent.speed : 0f;
+        float damping = IsMoving ? startDamping : stopDamping;
+        animator.SetFloat(SpeedHash, speed, damping, Time.deltaTime);
+    }
+}
