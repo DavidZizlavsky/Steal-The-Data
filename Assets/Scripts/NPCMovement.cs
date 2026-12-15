@@ -13,6 +13,7 @@ using UnityEngine.AI;
 public class NPCMovement : MonoBehaviour
 {
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    private static readonly int SitHash = Animator.StringToHash("Sitting");
 
     [Tooltip("Jak daleko od cíle se smí hledat nejbližší místo na NavMeshi (v metrech).")]
     [SerializeField, Min(0.1f)] private float targetSearchRadius = 4f;
@@ -104,5 +105,21 @@ public class NPCMovement : MonoBehaviour
         float speed = IsMoving && agent.speed > 0f ? agent.velocity.magnitude / agent.speed : 0f;
         float damping = IsMoving ? startDamping : stopDamping;
         animator.SetFloat(SpeedHash, speed, damping, Time.deltaTime);
+    }
+
+    public void Sit(Transform sitPoint)
+    {
+        agent.enabled = false;
+        transform.position = sitPoint.position;
+        transform.rotation = sitPoint.rotation;
+        animator.SetBool(SitHash, true);
+    }
+
+    public void GetUp(Transform getUpPoint)
+    {
+        agent.enabled = true;
+        transform.position = getUpPoint.position;
+        transform.rotation = getUpPoint.rotation;
+        animator.SetBool(SitHash, false);
     }
 }

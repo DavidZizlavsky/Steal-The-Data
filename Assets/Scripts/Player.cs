@@ -1,6 +1,13 @@
 using TMPro;
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
+
+public enum PlayerView
+{
+    FreeView = 0,
+    Notebook = 1
+}
 
 public class Player : MonoBehaviour
 {
@@ -8,6 +15,10 @@ public class Player : MonoBehaviour
 
     public int currency;
     public TMP_Text currencyText;
+    public GameObject notebookGUI;
+    public InputActionReference focusAction;
+    public InputActionReference unfocusAction;
+    public PlayerView currentView;
 
     private List<Customer> completedTasks;
     private Dictionary<MarketItem, int> itemPurchases;
@@ -23,12 +34,60 @@ public class Player : MonoBehaviour
     void Start()
     {
         UpdateCurrency(0);
+
+        ChangePlayerView(PlayerView.FreeView);
+    }
+
+    // AI: Vytvoř kód, který vyšle ray z prostředu hlavní kamery a vrátí mi layer meshe, kterého se dotkne
+    /// <summary>Vrátí číslo vrstvy zasaženého objektu, nebo -1, když ray nic netrefí.</summary>
+    public int GetLayerAtScreenCenter()
+    {
+        Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+
+        if (Physics.Raycast(ray, out RaycastHit hit, 100f))
+        {
+            return hit.collider.gameObject.layer;
+        }
+
+        return -1;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (currentView == PlayerView.Notebook && unfocusAction.action.WasPressedThisFrame())
+        {
+            ChangePlayerView(PlayerView.FreeView);
+        }
+        if (currentView == PlayerView.FreeView && focusAction.action.WasPressedThisFrame())
+        {
+            if (GetLayerAtScreenCenter() == 6)
+            {
+                ChangePlayerView(PlayerView.Notebook);
+            }
+        }
+    }
+
+    public void LeaveNotebookView()
+    {
+        ChangePlayerView(PlayerView.FreeView);
+    }
+
+    public void ChangePlayerView(PlayerView newView)
+    {
+        switch(newView)
+        {
+            case PlayerView.Notebook:
+                currentView = PlayerView.Notebook;
+                notebookGUI.SetActive(true);
+                Cursor.lockState = CursorLockMode.None;
+                return;
+            case PlayerView.FreeView:
+                currentView = PlayerView.FreeView;
+                notebookGUI.SetActive(false);
+                Cursor.lockState = CursorLockMode.Locked;
+                return;
+        }
     }
 
     public bool PurchaseItem(MarketItem item)
