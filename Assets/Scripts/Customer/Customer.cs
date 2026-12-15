@@ -43,6 +43,17 @@ public class Customer : MonoBehaviour
         yield return new WaitForSeconds(sittingTime);
         GetUp();
         LeaveCurrentSpot();
+
+        int randomNumber = Random.Range(0, 10);
+        if (randomNumber <= 5 && CanMoveToToilets())
+        {
+            MoveToToilets();
+            yield return new WaitWhile(() => movement.IsMoving);
+            int toiletTime = Random.Range(10, 15);
+            yield return new WaitForSeconds(toiletTime);
+            LeaveCurrentSpot();
+        }
+
         LeaveMap();
         yield return new WaitWhile(() => movement.IsMoving);
         CustomerManager.Instance.CustomerLeaving(this);
@@ -66,6 +77,21 @@ public class Customer : MonoBehaviour
             Debug.LogError("Failed to move occupant to an empty table");
         movement.MoveTo(emptyTable.mainPoint);
         currentPoint = emptyTable;
+    }
+
+    bool CanMoveToToilets()
+    {
+        MapPoint toilets = NPCManager.instance.GetToiletsPoint();
+        return !toilets.IsFullyOccupied();
+    }
+
+    void MoveToToilets()
+    {
+        MapPoint toilets = NPCManager.instance.GetToiletsPoint();
+        if (!toilets.AddOccupant(movement))
+            Debug.LogError("Failed to move occupant to an empty table");
+        movement.MoveTo(toilets.mainPoint);
+        currentPoint = toilets;
     }
 
     void LeaveMap()
