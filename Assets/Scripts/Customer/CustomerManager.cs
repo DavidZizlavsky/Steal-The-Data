@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 
 public class CustomerManager : MonoBehaviour
 {
@@ -19,10 +20,14 @@ public class CustomerManager : MonoBehaviour
     {
         customers = new List<Customer>();
 
-        for (int i = 0; i < 5; i++)
-        {
-            SpawnCustomer();
-        }
+        SpawnCustomer();
+        StartCoroutine(SpawnAfterDelay(Random.Range(2, 20)));
+    }
+
+    private IEnumerator SpawnAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        SpawnCustomer();
     }
 
     void Update()
@@ -32,9 +37,16 @@ public class CustomerManager : MonoBehaviour
 
     public void SpawnCustomer()
     {
-        GameObject gameObject = Instantiate(customerPrefab);
+        Transform spawnPoint = NPCManager.instance.GetSpawnPoint().mainPoint;
+        GameObject gameObject = Instantiate(customerPrefab, spawnPoint.position, spawnPoint.rotation, NPCManager.instance.transform);
         Customer customer = gameObject.GetComponent<Customer>();
         customers.Add(customer);
+    }
+
+    public void CustomerLeaving(Customer customer)
+    {
+        customers.Remove(customer);
+        StartCoroutine(SpawnAfterDelay(Random.Range(5, 15)));
     }
 
     public Customer FindCustomerByIP(string ip)

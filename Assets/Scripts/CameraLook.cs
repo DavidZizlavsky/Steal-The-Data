@@ -36,8 +36,6 @@ public class CameraLook : MonoBehaviour
 
     private void OnEnable()
     {
-        Cursor.lockState = CursorLockMode.Locked;
-
         // Navázat na rotaci, kterou má kamera právě nastavenou.
         Vector3 angles = transform.localEulerAngles;
         yaw = angles.y;
