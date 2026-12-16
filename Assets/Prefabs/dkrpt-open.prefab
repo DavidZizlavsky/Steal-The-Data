@@ -500,8 +500,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab11415e9de00ff48aed6bbc8ec84f23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIClickSound
-  audioSource: {fileID: 0}
-  clickClip: {fileID: 0}
 --- !u!1 &7393080447826565886
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
 
+    public GameObject mainMenu;
     public GameObject tutorialMenu;
     public InputActionReference pauseMenuAction;
 
@@ -18,6 +19,7 @@ public class GameManager : MonoBehaviour
     {
         if(pauseMenuAction.action.WasPressedThisFrame())
         {
+            mainMenu.SetActive(true);
             tutorialMenu.SetActive(false);
         }
         
@@ -25,6 +27,7 @@ public class GameManager : MonoBehaviour
 
     public void OpenTutorial()
     {
+        mainMenu.SetActive(false);
         tutorialMenu.SetActive(true);
     }
 

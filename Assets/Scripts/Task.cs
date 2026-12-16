@@ -14,7 +14,11 @@ public class Task : MonoBehaviour
 
     void Start()
     {
-        input.onValueChanged.AddListener(value => submitBtn.interactable = !string.IsNullOrWhiteSpace(value));
+        input.onValueChanged.AddListener(value =>
+        {
+            submitBtn.interactable = !string.IsNullOrWhiteSpace(value);
+            inputText.color = Color.black;
+        });
     }
 
     void Update()
