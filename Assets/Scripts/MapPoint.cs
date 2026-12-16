@@ -24,13 +24,13 @@ public class MapPoint : MonoBehaviour
         return occupants.Count >= maxOccupants;
     }
 
+    // Adds occupant even though list can be full
     public bool AddOccupant(NPCMovement npc)
     {
-        if (IsFullyOccupied())
-            return false;
+        bool res = !IsFullyOccupied();
 
         occupants.Add(npc);
-        return true;
+        return res;
     }
 
     public bool RemoveOccupant(NPCMovement npc)

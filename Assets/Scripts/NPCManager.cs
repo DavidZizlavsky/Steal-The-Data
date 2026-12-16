@@ -7,6 +7,7 @@ public class NPCManager : MonoBehaviour
     public static NPCManager instance;
 
     [SerializeField] private NPCMovement waitressMovementScript;
+    private MapPoint waitressPoint;
     [SerializeField] private MapPoint[] points;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -26,18 +27,69 @@ public class NPCManager : MonoBehaviour
     {
         while(true)
         {
+            MoveWaitressToBarPoint();
+            yield return new WaitWhile(() => waitressMovementScript.IsMoving);
+            yield return new WaitForSeconds(Random.Range(4, 11));
+            LeaveCurrentPoint();
             MoveWaitressToCoffeePoint();
-            yield return new WaitUntil(() => waitressMovementScript.IsMoving);
-            // TODO: add waitress logic
-            break;
+            yield return new WaitWhile(() => waitressMovementScript.IsMoving);
+            yield return new WaitForSeconds(Random.Range(4, 11));
+            LeaveCurrentPoint();
+            for (int i = 0; i < 2; i++)
+            {
+                int randomGoToTables = Random.Range(0, 11);
+                if (randomGoToTables > 7) break;
+                MoveWaitressToTable();
+                yield return new WaitWhile(() => waitressMovementScript.IsMoving);
+                yield return new WaitForSeconds(Random.Range(5, 8));
+                LeaveCurrentPoint();
+            }
         }
     }
 
     void MoveWaitressToCoffeePoint()
     {
         MapPoint point = GetCoffeeMachinePoint();
-        waitressMovementScript.MoveTo(point.mainPoint);
         point.AddOccupant(waitressMovementScript);
+        waitressPoint = point;
+        waitressMovementScript.MoveTo(point.mainPoint);
+    }
+
+    void MoveWaitressToBarPoint()
+    {
+        MapPoint point = GetBarWaiterPoint();
+        point.AddOccupant(waitressMovementScript);
+        waitressPoint = point;
+        waitressMovementScript.MoveTo(point.mainPoint);
+    }
+
+    void MoveWaitressToTable()
+    {
+        List<MapPoint> tablePoints = new();
+        foreach (var point in points)
+        {
+            if (point.type == MapPointType.Table && point.IsFullyOccupied())
+                tablePoints.Add(point);
+        }
+        if (tablePoints.Count < 1)
+        {
+            foreach (var point in points)
+            {
+                if (point.type == MapPointType.Table)
+                    tablePoints.Add(point);
+            }
+        }
+
+        // Select random table from list of tables
+        int randomNumber = Random.Range(0, tablePoints.Count);
+        waitressPoint = tablePoints[randomNumber];
+        waitressPoint.AddOccupant(waitressMovementScript);
+        waitressMovementScript.MoveTo(waitressPoint.mainPoint);
+    }
+
+    void LeaveCurrentPoint()
+    {
+        waitressPoint.RemoveOccupant(waitressMovementScript);
     }
 
     // Update is called once per frame
