@@ -40,7 +40,7 @@ public class MarketItem : MonoBehaviour
     public void DecreaseDecryptTime(float speed)
     {
         if (!TryPurchase()) return;
-        Computer.Instance.DecreaseDownloadTime(speed);
+        Computer.Instance.DecreaseDecryptTime(speed);
     }
 
 

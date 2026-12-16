@@ -19,6 +19,11 @@ public class FileManager : MonoBehaviour
         folders.Add(folder);
     }
 
+    public void RemoveFolder(File folder)
+    {
+        folders.Remove(folder);
+    }
+
     public List<File> GetFolders() => folders;
 
 }

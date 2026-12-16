@@ -18,6 +18,7 @@ public class Player : MonoBehaviour
     public GameObject notebookGUI;
     public InputActionReference focusAction;
     public InputActionReference unfocusAction;
+    public InputActionReference desktopAction;
     public PlayerView currentView;
 
     private List<Customer> completedTasks;
@@ -55,6 +56,10 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(currentView == PlayerView.Notebook && desktopAction.action.WasPressedThisFrame())
+        {
+            Computer.Instance.CloseAllPrograms();
+        }
         if (currentView == PlayerView.Notebook && unfocusAction.action.WasPressedThisFrame())
         {
             ChangePlayerView(PlayerView.FreeView);

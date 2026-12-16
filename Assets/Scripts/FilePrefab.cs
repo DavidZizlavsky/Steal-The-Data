@@ -37,7 +37,7 @@ public class FilePrefab : MonoBehaviour
                 return;
             }
 
-            explorer.GenerateFiles(file.files);
+            explorer.GenerateFiles(file, file.files);
         });
     }
 

@@ -153,7 +153,7 @@ public class TaskManager : MonoBehaviour
 
         tasks.Add(new TaskInfo(
             "Find the last completed order value at Tech Store.",
-            $"{lastOrderValue} credits",
+            $"{lastOrderValue}",
             300
         ), folder);
 

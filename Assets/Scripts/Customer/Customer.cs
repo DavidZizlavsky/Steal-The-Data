@@ -15,7 +15,7 @@ public class Customer : MonoBehaviour
 
     void Start()
     {
-        customerName = CustomerManager.CustomerNames[Random.Range(0, CustomerManager.CustomerNames.Length)];
+        customerName = CustomerManager.Instance.GetRandomName();
         deviceInfo = DeviceInfo.Generate();
 
         movement = GetComponent<NPCMovement>();

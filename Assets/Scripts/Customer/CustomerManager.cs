@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using System.Linq;
 
 public class CustomerManager : MonoBehaviour
 {
@@ -62,6 +63,17 @@ public class CustomerManager : MonoBehaviour
     }
 
     public List<Customer> GetCustomers() => customers;
+
+    public string GetRandomName()
+    {
+        string name = CustomerNames[Random.Range(0, CustomerNames.Length)];
+        while(customers.Any(c => name.Equals(c.GetCustomerName())))
+        {
+            name = CustomerNames[Random.Range(0, CustomerNames.Length)];
+        }
+
+        return name;
+    }
 
     public static readonly string[] CustomerNames =
     {

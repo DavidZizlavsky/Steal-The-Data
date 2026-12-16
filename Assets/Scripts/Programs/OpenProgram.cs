@@ -11,14 +11,12 @@ public class OpenProgram : MonoBehaviour
     public Sprite maximazeTexture;
     public Sprite minimazeTexture;
 
-    void Start()
-    {
-    }
+    public Button iconToggle;
+    public Button nameToggle;
 
-    void Update()
-    {
-        
-    }
+    void Start() {}
+
+    void Update() {}
 
     public void ToggleProgram()
     {
@@ -40,5 +38,7 @@ public class OpenProgram : MonoBehaviour
 
         toggleBtn.onClick.AddListener(ToggleProgram);
         closeBtn.onClick.AddListener(() => Computer.Instance.CloseProgram(program));
+        iconToggle.onClick.AddListener(ToggleProgram);
+        nameToggle.onClick.AddListener(ToggleProgram);
     }
 }

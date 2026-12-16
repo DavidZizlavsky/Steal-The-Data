@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -21,9 +22,10 @@ public class Computer : MonoBehaviour
     public TMP_Text ramUsage;
     public Button homeBtn;
     public Button exitBtn;
+    public TMP_Text clockText;
 
+    private float nextUpdate;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Instance = this;
@@ -35,20 +37,23 @@ public class Computer : MonoBehaviour
         programs = new List<Program>();
         UpdateRam(0); //Init RAM usage display
 
-        homeBtn.onClick.AddListener(() =>
-        {
-            foreach (var program in programs)
-            {
-                if (!program.IsMaximazed()) continue;
-                program.Toggle();
-            }
-        });
+        homeBtn.onClick.AddListener(CloseAllPrograms);
+        UpdateClock();
+        nextUpdate = Time.unscaledTime + 1f;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if (Time.unscaledTime < nextUpdate) return;
+
+        UpdateClock();
+        nextUpdate = Time.unscaledTime + 1f;
+    }
+
+
+    private void UpdateClock()
+    {
+        clockText.text = DateTime.Now.ToString("HH:mm");
     }
 
     public bool IsSafe()
@@ -62,6 +67,15 @@ public class Computer : MonoBehaviour
         }
 
         return true;
+    }
+
+    public void CloseAllPrograms()
+    {
+        foreach (var program in programs)
+        {
+            if (!program.IsMaximazed()) continue;
+            program.Toggle();
+        }
     }
 
     public Program GetProgram(ProgramType type)
@@ -125,7 +139,6 @@ public class Computer : MonoBehaviour
 
     public void DecreaseDownloadTime(float time) => downloadTime -= time;
     public void DecreaseDecryptTime(float time) => decryptTime -= time;
-
 
     public List<Program> GetPrograms() => programs;
     public float GetDownloadSpeed() => downloadTime;
