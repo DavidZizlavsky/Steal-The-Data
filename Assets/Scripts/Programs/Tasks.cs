@@ -1,5 +1,6 @@
-using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class Tasks : Program
 {
@@ -13,19 +14,41 @@ public class Tasks : Program
         tasks = new List<Task>();
     }
 
-    void Update()
-    {
-        
-    }
+    private Coroutine updateCoroutine;
 
     protected override void OnOpen()
     {
+        if (updateCoroutine != null)
+        {
+            StopCoroutine(updateCoroutine);
+            updateCoroutine = null;
+        }
+
         GenerateTasks();
+        updateCoroutine = StartCoroutine(UpdateTasks());
     }
 
     protected override void OnClose()
     {
-        tasks.ForEach(task => Destroy(task.gameObject));
+        if (updateCoroutine != null)
+        {
+            StopCoroutine(updateCoroutine);
+            updateCoroutine = null;
+        }
+
+        tasks.ForEach(task =>
+        {
+            if(task != null) Destroy(task.gameObject);
+        });
+    }
+
+    private IEnumerator UpdateTasks()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(0.5f);
+            GenerateTasks();
+        }
     }
 
     public void GenerateTasks()

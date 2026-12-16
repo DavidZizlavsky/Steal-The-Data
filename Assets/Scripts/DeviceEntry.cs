@@ -31,6 +31,14 @@ public class DeviceEntry : MonoBehaviour
         
     }
 
+    void OnDisable()
+    {
+        if (scanned) return;
+        scannedObject.SetActive(false);
+        progressBar.gameObject.SetActive(false);
+        scanBtn.gameObject.SetActive(true);
+    }
+
     public void Scan()
     {
         if (scanned) return;

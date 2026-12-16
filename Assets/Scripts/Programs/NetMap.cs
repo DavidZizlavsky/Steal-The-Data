@@ -79,6 +79,7 @@ public class NetMap : Program
 
         foreach (var entry in entries.Values)
         {
+            if (entry == null) continue;
             Destroy(entry.gameObject);
         }
 

@@ -124,55 +124,55 @@ public class TaskManager : MonoBehaviour
         tasks.Add(new TaskInfo(
             "Find the last paid value at Poker Shop.",
             lastPokerPaymentValue,
-            250
+            UnityEngine.Random.Range(100, 300)
         ), folder);
 
         tasks.Add(new TaskInfo(
             "Find the customer's primary email address.",
             email,
-            150
+            UnityEngine.Random.Range(100, 300)
         ), folder);
 
         tasks.Add(new TaskInfo(
             "Find the customer's phone number.",
             phone,
-            150
+            UnityEngine.Random.Range(100, 300)
         ), folder);
 
         tasks.Add(new TaskInfo(
             "Find the customer's device IP address.",
             device.IpAddress,
-            200
+            UnityEngine.Random.Range(100, 300)
         ), folder);
 
         tasks.Add(new TaskInfo(
             "Find the MAC address of the customer's device.",
             device.MacAddress,
-            200
+            UnityEngine.Random.Range(100, 300)
         ), folder);
 
         tasks.Add(new TaskInfo(
             "Find the last completed order value at Tech Store.",
             $"{lastOrderValue}",
-            300
+            UnityEngine.Random.Range(100, 300)
         ), folder);
 
         tasks.Add(new TaskInfo(
             "Find the router IP address.",
             routerIp,
-            200
+            UnityEngine.Random.Range(100, 300)
         ), folder);
 
         tasks.Add(new TaskInfo(
             "Find the name of the customer's Wi-Fi network.",
             wifiName,
-            200
+            UnityEngine.Random.Range(100, 300)
         ), folder);
 
         tasks.Add(new TaskInfo(
             "Find the customer's account ID.",
             accountId,
-            250
+            UnityEngine.Random.Range(100, 300)
         ), folder);
 
         return tasks;
