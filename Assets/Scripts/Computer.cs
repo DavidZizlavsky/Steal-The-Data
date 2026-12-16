@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -25,6 +26,8 @@ public class Computer : MonoBehaviour
     public TMP_Text clockText;
 
     private float nextUpdate;
+    public GameObject notEnoughRam;
+
 
     void Start()
     {
@@ -104,8 +107,16 @@ public class Computer : MonoBehaviour
         }
         else
         {
+            notEnoughRam.SetActive(true);
+            StartCoroutine(HideNotEnoughRam());
             Debug.Log("Not enough RAM to open the program.");
         }
+    }
+
+    private IEnumerator HideNotEnoughRam()
+    {
+        yield return new WaitForSeconds(1f);
+        notEnoughRam.SetActive(false);
     }
 
     public void CloseProgram(Program program)

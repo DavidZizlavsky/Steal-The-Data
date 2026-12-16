@@ -15,7 +15,7 @@ public class Explorer : Program
     public Button deleteBtn;
 
     public GameObject preview;
-    public TMP_Text previewText;
+    public TMP_InputField previewText;
 
     private Action<File> action;
 

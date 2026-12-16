@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public enum PlayerView
 {
@@ -28,6 +29,8 @@ public class Player : MonoBehaviour
     public int playerWatchedByCount = 0;
 
     public bool inPauseMenu = false;
+    public GameObject pauseMenu;
+    public GameObject gameOverMenu;
 
     void Awake()
     {
@@ -39,6 +42,7 @@ public class Player : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Time.timeScale = 1;
         playerWatchedByCount = 0;
         inPauseMenu = false;
 
@@ -66,19 +70,27 @@ public class Player : MonoBehaviour
         inPauseMenu = !inPauseMenu;
         if (inPauseMenu)
         {
+            pauseMenu.SetActive(true);
             Cursor.lockState = CursorLockMode.None;
             Time.timeScale = 0;
         }
         else
         {
+            pauseMenu.SetActive(false);
             Cursor.lockState = CursorLockMode.Locked;
             Time.timeScale = 1;
         }
     }
 
+    public void ExitGame()
+    {
+        SceneManager.LoadScene(0);
+    }
+
     // Update is called once per frame
     void Update()
     {
+        if (gameOverMenu.activeInHierarchy) return;
         if (pauseMenuAction.action.WasPressedThisFrame())
         {
             TogglePauseMenu();
@@ -87,8 +99,10 @@ public class Player : MonoBehaviour
         if (inPauseMenu) return;
         if (playerWatchedByCount > 0 && !Computer.Instance.IsSafe())
         {
-            // TODO: check if player is hacking and end game if so
-            Debug.Log("End Game");
+            Cursor.lockState = CursorLockMode.None;
+            notebookGUI.SetActive(false);
+            pauseMenu.SetActive(false);
+            gameOverMenu.SetActive(true);
         }
         if(currentView == PlayerView.Notebook && desktopAction.action.WasPressedThisFrame())
         {
