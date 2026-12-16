@@ -2,10 +2,19 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum CustomerGender
+{
+    Male = 0,
+    Female
+}
+
 public class Customer : MonoBehaviour
 {
     public NPCMovement movement { get; private set; }
     private string customerName;
+    private CustomerGender gender = CustomerGender.Male;
+    [SerializeField] private GameObject[] maleModels;
+    [SerializeField] private GameObject[] femaleModels;
 
     private DeviceInfo deviceInfo;
     private TaskInfo taskInfo;
@@ -15,14 +24,34 @@ public class Customer : MonoBehaviour
 
     void Start()
     {
-        customerName = CustomerManager.Instance.GetRandomName();
-        deviceInfo = DeviceInfo.Generate();
+        gender = Random.Range(0, 2) == 0 ? CustomerGender.Female : CustomerGender.Male;
+        customerName = CustomerManager.Instance.GetRandomName(gender);
+        foreach(var model in maleModels)
+        {
+            model.SetActive(false);
+        }
+        foreach(var model in femaleModels)
+        {
+            model.SetActive(false);
+        }
+        if (gender == CustomerGender.Male)
+        {
+            int modelIndex = Random.Range(0, maleModels.Length);
+            maleModels[modelIndex].SetActive(true);
+        }
+        else if (gender == CustomerGender.Female)
+        {
+            int modelIndex = Random.Range(0, femaleModels.Length);
+            femaleModels[modelIndex].SetActive(true);
+        }
 
         movement = GetComponent<NPCMovement>();
         if (movement == null)
         {
             Debug.LogError("Movement is null in Customer script");
         }
+        movement.Init();
+        deviceInfo = DeviceInfo.Generate();
 
         Dictionary<TaskInfo, File> tasks = TaskManager.Instance.GenerateTasks(this);
 
@@ -39,13 +68,13 @@ public class Customer : MonoBehaviour
         MoveToEmptyTable();
         yield return new WaitWhile(() => movement.IsMoving);
         Sit();
-        int sittingTime = Random.Range(50, 100);
+        int sittingTime = Random.Range(60, 120);
         yield return new WaitForSeconds(sittingTime);
         GetUp();
         LeaveCurrentSpot();
 
         int randomNumber = Random.Range(0, 10);
-        if (randomNumber <= 5 && CanMoveToToilets())
+        if (randomNumber <= 7 && CanMoveToToilets())
         {
             MoveToToilets();
             yield return new WaitWhile(() => movement.IsMoving);
@@ -63,11 +92,13 @@ public class Customer : MonoBehaviour
     void Sit()
     {
         movement.Sit(currentPoint.sitPoint);
+        currentPoint.seated = true;
     }
 
     void GetUp()
     {
         movement.GetUp(currentPoint.mainPoint);
+        currentPoint.seated = false;
     }
 
     void MoveToEmptyTable()

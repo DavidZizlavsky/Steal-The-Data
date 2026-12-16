@@ -20,6 +20,7 @@ public class NPCManager : MonoBehaviour
         }
         instance = this;
 
+        waitressMovementScript.Init();
         StartCoroutine(WaitressRoutine());
     }
 
@@ -35,7 +36,7 @@ public class NPCManager : MonoBehaviour
             yield return new WaitWhile(() => waitressMovementScript.IsMoving);
             yield return new WaitForSeconds(Random.Range(4, 11));
             LeaveCurrentPoint();
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < 1; i++)
             {
                 int randomGoToTables = Random.Range(0, 11);
                 if (randomGoToTables > 7) break;
@@ -68,7 +69,7 @@ public class NPCManager : MonoBehaviour
         List<MapPoint> tablePoints = new();
         foreach (var point in points)
         {
-            if (point.type == MapPointType.Table && point.IsFullyOccupied())
+            if (point.type == MapPointType.Table && point.IsFullyOccupied() && point.seated)
                 tablePoints.Add(point);
         }
         if (tablePoints.Count < 1)
