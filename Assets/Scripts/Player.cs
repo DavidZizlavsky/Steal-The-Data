@@ -19,12 +19,15 @@ public class Player : MonoBehaviour
     public InputActionReference focusAction;
     public InputActionReference unfocusAction;
     public InputActionReference desktopAction;
+    public InputActionReference pauseMenuAction;
     public PlayerView currentView;
 
     private List<Customer> completedTasks;
     private Dictionary<MarketItem, int> itemPurchases;
 
     public int playerWatchedByCount = 0;
+
+    public bool inPauseMenu = false;
 
     void Awake()
     {
@@ -37,6 +40,7 @@ public class Player : MonoBehaviour
     void Start()
     {
         playerWatchedByCount = 0;
+        inPauseMenu = false;
 
         UpdateCurrency(0);
 
@@ -57,12 +61,34 @@ public class Player : MonoBehaviour
         return -1;
     }
 
+    public void TogglePauseMenu()
+    {
+        inPauseMenu = !inPauseMenu;
+        if (inPauseMenu)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Time.timeScale = 0;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Time.timeScale = 1;
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {
-        if (playerWatchedByCount > 0)
+        if (pauseMenuAction.action.WasPressedThisFrame())
+        {
+            TogglePauseMenu();
+            return;
+        }
+        if (inPauseMenu) return;
+        if (playerWatchedByCount > 0 && !Computer.Instance.IsSafe())
         {
             // TODO: check if player is hacking and end game if so
+            Debug.Log("End Game");
         }
         if(currentView == PlayerView.Notebook && desktopAction.action.WasPressedThisFrame())
         {

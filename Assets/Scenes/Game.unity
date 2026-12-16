@@ -16044,7 +16044,10 @@ MonoBehaviour:
   focusAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   unfocusAction: {fileID: 7842494285978585284, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   desktopAction: {fileID: -4072073011507267600, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  pauseMenuAction: {fileID: 7727032971491509709, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   currentView: 0
+  playerWatchedByCount: 0
+  inPauseMenu: 0
 --- !u!1 &1461921704
 GameObject:
   m_ObjectHideFlags: 0
