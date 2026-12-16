@@ -535,6 +535,7 @@ GameObject:
   - component: {fileID: 1094725144348291914}
   - component: {fileID: 3958909543449016297}
   - component: {fileID: 3767229072340823228}
+  - component: {fileID: 8441812910616907833}
   m_Layer: 5
   m_Name: xtractor-open
   m_TagString: Untagged
@@ -609,6 +610,20 @@ MonoBehaviour:
   minimazeTexture: {fileID: 21300000, guid: 033336c308c8eb048a200b88b4c9012f, type: 3}
   iconToggle: {fileID: 8813343189533064859}
   nameToggle: {fileID: 1202929676840382916}
+--- !u!114 &8441812910616907833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5788163352075789643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab11415e9de00ff48aed6bbc8ec84f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIClickSound
+  audioSource: {fileID: 0}
+  clickClip: {fileID: 0}
 --- !u!1 &8773468539397794147
 GameObject:
   m_ObjectHideFlags: 0

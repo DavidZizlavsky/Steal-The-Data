@@ -107,9 +107,9 @@ public class Computer : MonoBehaviour
         }
         else
         {
+            Player.Instance.errorAudioSource.PlayOneShot(Player.Instance.errorAudioSource.clip);
             notEnoughRam.SetActive(true);
             StartCoroutine(HideNotEnoughRam());
-            Debug.Log("Not enough RAM to open the program.");
         }
     }
 

@@ -295,6 +295,7 @@ GameObject:
   - component: {fileID: 3477121969254235722}
   - component: {fileID: 7940318165226583376}
   - component: {fileID: 23040575351856553}
+  - component: {fileID: -8268438995794518687}
   m_Layer: 5
   m_Name: folder
   m_TagString: Untagged
@@ -385,3 +386,17 @@ MonoBehaviour:
   folderSprite: {fileID: 21300000, guid: c53a8d00e4c3bb34998868ca02b1cd74, type: 3}
   fileSprite: {fileID: 21300000, guid: 7d0e2c51f326f034bb2ac5081607bc85, type: 3}
   encrypted: {fileID: 3226885976247181701}
+--- !u!114 &-8268438995794518687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5071143328244777489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab11415e9de00ff48aed6bbc8ec84f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIClickSound
+  audioSource: {fileID: 0}
+  clickClip: {fileID: 0}
