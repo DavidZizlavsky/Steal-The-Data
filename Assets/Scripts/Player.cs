@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using System;
 
 public enum PlayerView
 {
@@ -17,6 +18,7 @@ public class Player : MonoBehaviour
     public AudioSource clickAudioSource;
     public AudioSource errorAudioSource;
     public AudioSource successAudioSource;
+    public AudioSource toiletAudioSource;
 
     public int currency;
     public TMP_Text currencyText;
@@ -35,6 +37,9 @@ public class Player : MonoBehaviour
     public bool inPauseMenu = false;
     public GameObject pauseMenu;
     public GameObject gameOverMenu;
+
+    public event Action onPause;
+    public event Action onUnpause;
 
     void Awake()
     {
@@ -77,12 +82,14 @@ public class Player : MonoBehaviour
             pauseMenu.SetActive(true);
             Cursor.lockState = CursorLockMode.None;
             Time.timeScale = 0;
+            onPause.Invoke();
         }
         else
         {
             pauseMenu.SetActive(false);
             Cursor.lockState = CursorLockMode.Locked;
             Time.timeScale = 1;
+            onUnpause.Invoke();
         }
     }
 

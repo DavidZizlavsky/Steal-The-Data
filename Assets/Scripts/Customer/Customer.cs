@@ -80,6 +80,8 @@ public class Customer : MonoBehaviour
             yield return new WaitWhile(() => movement.IsMoving);
             int toiletTime = Random.Range(10, 15);
             yield return new WaitForSeconds(toiletTime);
+            Player.Instance.toiletAudioSource.Play();
+            yield return new WaitWhile(() => (Player.Instance.toiletAudioSource.isPlaying || Player.Instance.inPauseMenu));
             LeaveCurrentSpot();
         }
 
