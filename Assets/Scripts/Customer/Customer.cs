@@ -25,32 +25,24 @@ public class Customer : MonoBehaviour
     void Start()
     {
         customerName = CustomerManager.Instance.GetRandomName();
-        gender = CustomerGender.Male;
+        gender = CustomerGender.Female;
+        foreach(var model in maleModels)
+        {
+            model.SetActive(false);
+        }
+        foreach(var model in femaleModels)
+        {
+            model.SetActive(false);
+        }
         if (gender == CustomerGender.Male)
         {
             int modelIndex = Random.Range(0, maleModels.Length);
-            for (int i = 0; i < maleModels.Length; i++)
-            {
-                if (modelIndex == i)
-                {
-                    maleModels[i].SetActive(true);
-                    continue;
-                }
-                maleModels[i].SetActive(false);
-            }
+            maleModels[modelIndex].SetActive(true);
         }
         else if (gender == CustomerGender.Female)
         {
             int modelIndex = Random.Range(0, femaleModels.Length);
-            for (int i = 0; i < femaleModels.Length; i++)
-            {
-                if (modelIndex == i)
-                {
-                    femaleModels[i].SetActive(true);
-                    continue;
-                }
-                femaleModels[i].SetActive(false);
-            }
+            femaleModels[modelIndex].SetActive(true);
         }
 
         movement = GetComponent<NPCMovement>();
@@ -100,11 +92,13 @@ public class Customer : MonoBehaviour
     void Sit()
     {
         movement.Sit(currentPoint.sitPoint);
+        currentPoint.seated = true;
     }
 
     void GetUp()
     {
         movement.GetUp(currentPoint.mainPoint);
+        currentPoint.seated = false;
     }
 
     void MoveToEmptyTable()

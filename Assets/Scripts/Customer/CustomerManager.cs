@@ -22,7 +22,8 @@ public class CustomerManager : MonoBehaviour
         customers = new List<Customer>();
 
         SpawnCustomer();
-        StartCoroutine(SpawnAfterDelay(Random.Range(2, 20)));
+        StartCoroutine(SpawnAfterDelay(Random.Range(2, 10)));
+        StartCoroutine(SpawnAfterDelay(Random.Range(20, 30)));
     }
 
     private IEnumerator SpawnAfterDelay(float delay)

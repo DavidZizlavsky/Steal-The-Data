@@ -18,6 +18,7 @@ public class MapPoint : MonoBehaviour
     public int maxOccupants;
     public Transform mainPoint;
     public Transform sitPoint;
+    public bool seated;
 
     public bool IsFullyOccupied()
     {
