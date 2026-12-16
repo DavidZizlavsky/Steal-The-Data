@@ -31,16 +31,25 @@ public class NPCMovement : MonoBehaviour
 
     /// <summary>Zavolá se, když postava dojde do cíle. Při Stop() se nevolá.</summary>
     public event Action Arrived;
+    private bool isInit;
 
     private void Awake()
+    {
+        isInit = false;
+    }
+
+    public void Init()
     {
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
         path = new NavMeshPath();
+        isInit = true;
     }
 
     private void Update()
     {
+        if (!isInit) return;
+
         if (IsMoving && !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
         {
             Stop();

@@ -2,10 +2,19 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum CustomerGender
+{
+    Male = 0,
+    Female
+}
+
 public class Customer : MonoBehaviour
 {
     public NPCMovement movement { get; private set; }
     private string customerName;
+    private CustomerGender gender = CustomerGender.Male;
+    [SerializeField] private GameObject[] maleModels;
+    [SerializeField] private GameObject[] femaleModels;
 
     private DeviceInfo deviceInfo;
     private TaskInfo taskInfo;
@@ -16,13 +25,41 @@ public class Customer : MonoBehaviour
     void Start()
     {
         customerName = CustomerManager.Instance.GetRandomName();
-        deviceInfo = DeviceInfo.Generate();
+        gender = CustomerGender.Male;
+        if (gender == CustomerGender.Male)
+        {
+            int modelIndex = Random.Range(0, maleModels.Length);
+            for (int i = 0; i < maleModels.Length; i++)
+            {
+                if (modelIndex == i)
+                {
+                    maleModels[i].SetActive(true);
+                    continue;
+                }
+                maleModels[i].SetActive(false);
+            }
+        }
+        else if (gender == CustomerGender.Female)
+        {
+            int modelIndex = Random.Range(0, femaleModels.Length);
+            for (int i = 0; i < femaleModels.Length; i++)
+            {
+                if (modelIndex == i)
+                {
+                    femaleModels[i].SetActive(true);
+                    continue;
+                }
+                femaleModels[i].SetActive(false);
+            }
+        }
 
         movement = GetComponent<NPCMovement>();
         if (movement == null)
         {
             Debug.LogError("Movement is null in Customer script");
         }
+        movement.Init();
+        deviceInfo = DeviceInfo.Generate();
 
         Dictionary<TaskInfo, File> tasks = TaskManager.Instance.GenerateTasks(this);
 

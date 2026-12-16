@@ -20,6 +20,7 @@ public class NPCManager : MonoBehaviour
         }
         instance = this;
 
+        waitressMovementScript.Init();
         StartCoroutine(WaitressRoutine());
     }
 
