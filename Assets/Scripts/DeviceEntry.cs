@@ -22,7 +22,7 @@ public class DeviceEntry : MonoBehaviour
     void Start()
     {
         nameText.text = "???";
-        copyBtn.onClick.AddListener(() => GUIUtility.systemCopyBuffer = customer.GetDeviceInfo().IpAddress);
+        copyBtn.onClick.AddListener(() => WebClipboard.Copy(customer.GetDeviceInfo().IpAddress));
         scanBtn.onClick.AddListener(() => StartCoroutine(ScanCustomerName()));
     }
 

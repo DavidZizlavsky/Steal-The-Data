@@ -40,6 +40,7 @@ public class Player : MonoBehaviour
 
     public event Action onPause;
     public event Action onUnpause;
+    public RectTransform cursorPoint;
 
     void Awake()
     {
@@ -107,7 +108,9 @@ public class Player : MonoBehaviour
             TogglePauseMenu();
             return;
         }
+
         if (inPauseMenu) return;
+
         if (playerWatchedByCount > 0 && !Computer.Instance.IsSafe())
         {
             Cursor.lockState = CursorLockMode.None;
@@ -115,14 +118,17 @@ public class Player : MonoBehaviour
             pauseMenu.SetActive(false);
             gameOverMenu.SetActive(true);
         }
-        if(currentView == PlayerView.Notebook && desktopAction.action.WasPressedThisFrame())
+
+        if (currentView == PlayerView.Notebook && desktopAction.action.WasPressedThisFrame())
         {
             Computer.Instance.CloseAllPrograms();
         }
+
         if (currentView == PlayerView.Notebook && unfocusAction.action.WasPressedThisFrame())
         {
             ChangePlayerView(PlayerView.FreeView);
         }
+
         if (currentView == PlayerView.FreeView && focusAction.action.WasPressedThisFrame())
         {
             if (GetLayerAtScreenCenter() == 6)
@@ -130,6 +136,9 @@ public class Player : MonoBehaviour
                 ChangePlayerView(PlayerView.Notebook);
             }
         }
+
+        if (currentView == PlayerView.FreeView && GetLayerAtScreenCenter() == 6) cursorPoint.sizeDelta = new Vector2(30, 30);
+        else if(currentView == PlayerView.FreeView) cursorPoint.sizeDelta = new Vector2(15, 15);
     }
 
     public void LeaveNotebookView()
