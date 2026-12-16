@@ -61,7 +61,7 @@ BlendTree:
   m_Name: Blend Tree
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: -203655887218126122, guid: 612b9eb2609568d43a3ec0e7f7bd8393, type: 3}
+    m_Motion: {fileID: -203655887218126122, guid: 07178419b5f467246bbd2c1e9c411f1b, type: 3}
     m_Threshold: 0.075
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -123,12 +123,6 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
-  - m_Name: Blend
-    m_Type: 1
-    m_DefaultFloat: 0
-    m_DefaultInt: 0
-    m_DefaultBool: 0
-    m_Controller: {fileID: 9100000}
   - m_Name: Sitting
     m_Type: 4
     m_DefaultFloat: 0
@@ -156,7 +150,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: New State
+  m_Name: Sit
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:

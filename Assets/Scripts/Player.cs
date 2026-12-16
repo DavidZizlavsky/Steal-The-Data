@@ -24,6 +24,8 @@ public class Player : MonoBehaviour
     private List<Customer> completedTasks;
     private Dictionary<MarketItem, int> itemPurchases;
 
+    public int playerWatchedByCount = 0;
+
     void Awake()
     {
         Instance = this;
@@ -34,6 +36,8 @@ public class Player : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerWatchedByCount = 0;
+
         UpdateCurrency(0);
 
         ChangePlayerView(PlayerView.FreeView);
@@ -56,6 +60,10 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (playerWatchedByCount > 0)
+        {
+            // TODO: check if player is hacking and end game if so
+        }
         if(currentView == PlayerView.Notebook && desktopAction.action.WasPressedThisFrame())
         {
             Computer.Instance.CloseAllPrograms();

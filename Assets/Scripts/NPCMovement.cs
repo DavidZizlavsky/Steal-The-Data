@@ -135,4 +135,14 @@ public class NPCMovement : MonoBehaviour
         agent.enabled = true;
         animator.SetBool(SitHash, false);
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Player.Instance.playerWatchedByCount++;
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        Player.Instance.playerWatchedByCount--;
+    }
 }
