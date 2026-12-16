@@ -22,6 +22,9 @@ public class NPCMovement : MonoBehaviour
     [SerializeField, Min(0f)] private float startDamping = 0.1f;
     [SerializeField, Min(0f)] private float stopDamping = 0.04f;
 
+    [SerializeField] private AudioSource stepsAudioSource;
+    private bool stepsShouldBePlaying;
+
     private NavMeshAgent agent;
     private Animator animator;
     private NavMeshPath path;
@@ -43,7 +46,25 @@ public class NPCMovement : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
         path = new NavMeshPath();
+        
+        stepsAudioSource.mute = true;
+        Player.Instance.onPause += OnPause;
+        Player.Instance.onUnpause += OnUnpause;
+        
         isInit = true;
+    }
+
+    private void OnPause()
+    {
+        stepsShouldBePlaying = stepsAudioSource.isPlaying;
+        if (stepsShouldBePlaying)
+            stepsAudioSource.Pause();
+    }
+
+    private void OnUnpause()
+    {
+        if (stepsShouldBePlaying)
+            stepsAudioSource.UnPause();
     }
 
     private void Update()
@@ -90,6 +111,7 @@ public class NPCMovement : MonoBehaviour
         }
 
         IsMoving = agent.SetPath(path);
+        stepsAudioSource.Play();
         if (!IsMoving)
         {
             Debug.LogError("Failed to assign path!");
@@ -100,6 +122,7 @@ public class NPCMovement : MonoBehaviour
     public void Stop()
     {
         IsMoving = false;
+        stepsAudioSource.Stop();
 
         if (!agent.isOnNavMesh)
             return;
@@ -138,11 +161,17 @@ public class NPCMovement : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Player.Instance.playerWatchedByCount++;
+        if (other.gameObject.layer == 7)
+            Player.Instance.playerWatchedByCount++;
+        else if (other.gameObject.layer == 8)
+            stepsAudioSource.mute = false;
     }
 
     private void OnTriggerExit(Collider other)
     {
-        Player.Instance.playerWatchedByCount--;
+        if (other.gameObject.layer == 7)
+            Player.Instance.playerWatchedByCount--;
+        else if (other.gameObject.layer == 8)
+            stepsAudioSource.mute = true;
     }
 }
