@@ -121,9 +121,9 @@ public class NPCMovement : MonoBehaviour
 
     public void GetUp(Transform getUpPoint)
     {
-        agent.enabled = true;
         transform.position = getUpPoint.position;
         transform.rotation = getUpPoint.rotation;
+        agent.enabled = true;
         animator.SetBool(SitHash, false);
     }
 }
