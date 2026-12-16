@@ -314,6 +314,7 @@ GameObject:
   - component: {fileID: 4786017086186700577}
   - component: {fileID: 1576668574237490317}
   - component: {fileID: 2510485090417841654}
+  - component: {fileID: 2936018283554694516}
   m_Layer: 5
   m_Name: tables-open
   m_TagString: Untagged
@@ -388,6 +389,20 @@ MonoBehaviour:
   minimazeTexture: {fileID: 21300000, guid: 033336c308c8eb048a200b88b4c9012f, type: 3}
   iconToggle: {fileID: 8761256189970729725}
   nameToggle: {fileID: 4660222141021330178}
+--- !u!114 &2936018283554694516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6615562411717043323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab11415e9de00ff48aed6bbc8ec84f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIClickSound
+  audioSource: {fileID: 0}
+  clickClip: {fileID: 0}
 --- !u!1 &8054944618065735963
 GameObject:
   m_ObjectHideFlags: 0

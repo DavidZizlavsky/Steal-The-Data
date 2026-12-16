@@ -50,6 +50,7 @@ GameObject:
   - component: {fileID: 7258668452837194797}
   - component: {fileID: 4078099363710143007}
   - component: {fileID: 537025627348083105}
+  - component: {fileID: 31455196872858259}
   m_Layer: 5
   m_Name: task
   m_TagString: Untagged
@@ -133,6 +134,20 @@ MonoBehaviour:
   inputText: {fileID: 2651793182266619087}
   submitBtn: {fileID: 5694058555642651625}
   reward: {fileID: 6567958736021302238}
+--- !u!114 &31455196872858259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 243730369208452946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab11415e9de00ff48aed6bbc8ec84f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIClickSound
+  audioSource: {fileID: 0}
+  clickClip: {fileID: 0}
 --- !u!1 &401357821902374262
 GameObject:
   m_ObjectHideFlags: 0

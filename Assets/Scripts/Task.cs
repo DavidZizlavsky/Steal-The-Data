@@ -38,7 +38,11 @@ public class Task : MonoBehaviour
                 Player.Instance.CompleteTask(target, taskInfo);
                 Destroy(gameObject);
             }
-            else inputText.color = Color.red;
+            else
+            {
+                inputText.color = Color.red;
+                Player.Instance.errorAudioSource.PlayOneShot(Player.Instance.errorAudioSource.clip);
+            }
         });
     }
 }

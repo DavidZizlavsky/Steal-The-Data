@@ -29,7 +29,11 @@ public class FilePrefab : MonoBehaviour
                 return;
             }
 
-            if (file.encrypted) return;
+            if (file.encrypted)
+            {
+                Player.Instance.errorAudioSource.PlayOneShot(Player.Instance.errorAudioSource.clip);
+                return;
+            }
 
             if(!file.IsFolder())
             {

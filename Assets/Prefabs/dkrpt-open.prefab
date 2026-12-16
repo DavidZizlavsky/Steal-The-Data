@@ -413,6 +413,7 @@ GameObject:
   - component: {fileID: 1553314491474597104}
   - component: {fileID: 5180276563118324523}
   - component: {fileID: 7663255528188324190}
+  - component: {fileID: 4772738506300887197}
   m_Layer: 5
   m_Name: dkrpt-open
   m_TagString: Untagged
@@ -487,6 +488,20 @@ MonoBehaviour:
   minimazeTexture: {fileID: 21300000, guid: 033336c308c8eb048a200b88b4c9012f, type: 3}
   iconToggle: {fileID: 8305328036367294318}
   nameToggle: {fileID: 3561654491892251831}
+--- !u!114 &4772738506300887197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6861235743346097799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab11415e9de00ff48aed6bbc8ec84f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIClickSound
+  audioSource: {fileID: 0}
+  clickClip: {fileID: 0}
 --- !u!1 &7393080447826565886
 GameObject:
   m_ObjectHideFlags: 0

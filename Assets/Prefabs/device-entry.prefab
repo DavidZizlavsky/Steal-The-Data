@@ -1109,8 +1109,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: -5, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
+  m_AnchoredPosition: {x: 2.5, y: 0}
+  m_SizeDelta: {x: -5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4592234102182460447
 GameObject:
@@ -1531,6 +1531,7 @@ GameObject:
   - component: {fileID: 7834752620027400687}
   - component: {fileID: 5897444264515380534}
   - component: {fileID: 4365757372273730407}
+  - component: {fileID: 6311517016616597902}
   m_Layer: 5
   m_Name: device-entry
   m_TagString: Untagged
@@ -1617,6 +1618,18 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!114 &6311517016616597902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7766333237867230100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab11415e9de00ff48aed6bbc8ec84f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIClickSound
 --- !u!1 &8339697088546142397
 GameObject:
   m_ObjectHideFlags: 0

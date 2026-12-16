@@ -14,6 +14,10 @@ public class Player : MonoBehaviour
 {
     public static Player Instance;
 
+    public AudioSource clickAudioSource;
+    public AudioSource errorAudioSource;
+    public AudioSource successAudioSource;
+
     public int currency;
     public TMP_Text currencyText;
     public GameObject notebookGUI;
@@ -159,6 +163,7 @@ public class Player : MonoBehaviour
     public void CompleteTask(Customer target, TaskInfo taskInfo)
     {
         UpdateCurrency(taskInfo.reward);
+        successAudioSource.PlayOneShot(successAudioSource.clip);
         completedTasks.Add(target);
     }
 
