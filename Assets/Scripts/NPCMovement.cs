@@ -81,6 +81,10 @@ public class NPCMovement : MonoBehaviour
         }
 
         IsMoving = agent.SetPath(path);
+        if (!IsMoving)
+        {
+            Debug.LogError("Failed to assign path!");
+        }
     }
 
     /// <summary>Okamžitě zastaví postavu a přejde do Idle.</summary>
