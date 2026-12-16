@@ -24,8 +24,8 @@ public class Customer : MonoBehaviour
 
     void Start()
     {
-        customerName = CustomerManager.Instance.GetRandomName();
-        gender = CustomerGender.Female;
+        gender = Random.Range(0, 2) == 0 ? CustomerGender.Female : CustomerGender.Male;
+        customerName = CustomerManager.Instance.GetRandomName(gender);
         foreach(var model in maleModels)
         {
             model.SetActive(false);
@@ -68,13 +68,13 @@ public class Customer : MonoBehaviour
         MoveToEmptyTable();
         yield return new WaitWhile(() => movement.IsMoving);
         Sit();
-        int sittingTime = Random.Range(50, 100);
+        int sittingTime = Random.Range(60, 120);
         yield return new WaitForSeconds(sittingTime);
         GetUp();
         LeaveCurrentSpot();
 
         int randomNumber = Random.Range(0, 10);
-        if (randomNumber <= 5 && CanMoveToToilets())
+        if (randomNumber <= 7 && CanMoveToToilets())
         {
             MoveToToilets();
             yield return new WaitWhile(() => movement.IsMoving);

@@ -65,48 +65,66 @@ public class CustomerManager : MonoBehaviour
 
     public List<Customer> GetCustomers() => customers;
 
-    public string GetRandomName()
+    public string GetRandomName(CustomerGender gender)
     {
-        string name = CustomerNames[Random.Range(0, CustomerNames.Length)];
-        while(customers.Any(c => name.Equals(c.GetCustomerName())))
+        switch(gender)
         {
-            name = CustomerNames[Random.Range(0, CustomerNames.Length)];
-        }
+            case CustomerGender.Male:
+                string maleName = CustomerMaleNames[Random.Range(0, CustomerMaleNames.Length)];
+                while (customers.Any(c => maleName.Equals(c.GetCustomerName())))
+                {
+                    maleName = CustomerMaleNames[Random.Range(0, CustomerMaleNames.Length)];
+                }
 
-        return name;
+                return maleName;
+            case CustomerGender.Female:
+                string femaleName = CustomerFemaleNames[Random.Range(0, CustomerFemaleNames.Length)];
+                while (customers.Any(c => femaleName.Equals(c.GetCustomerName())))
+                {
+                    femaleName = CustomerFemaleNames[Random.Range(0, CustomerFemaleNames.Length)];
+                }
+
+                return femaleName;
+        }
+        return "Unnamed";
     }
 
-    public static readonly string[] CustomerNames =
+    public static readonly string[] CustomerMaleNames =
     {
         "Oliver Hayes",
-        "Emma Wilson",
         "Lucas Bennett",
-        "Sophie Miller",
         "Daniel Foster",
-        "Olivia Carter",
         "Ethan Brooks",
-        "Chloe Parker",
         "Noah Anderson",
-        "Mia Collins",
         "James Mitchell",
-        "Charlotte Reed",
         "William Turner",
-        "Grace Thompson",
         "Henry Cooper",
-        "Amelia Scott",
         "Jack Morgan",
-        "Emily Richardson",
         "Thomas Walker",
-        "Lily Harrison",
         "Benjamin Clark",
-        "Ella Peterson",
         "Alexander Wright",
-        "Lucy Edwards",
         "Samuel Bennett",
-        "Isabella Moore",
         "Nathan Campbell",
-        "Hannah Lewis",
         "Sebastian Ward",
-        "Victoria Russell"
+    };
+
+    public static readonly string[] CustomerFemaleNames =
+    {
+        "Emma Wilson",
+        "Sophie Miller",
+        "Olivia Carter",
+        "Chloe Parker",
+        "Mia Collins",
+        "Charlotte Reed",
+        "Grace Thompson",
+        "Amelia Scott",
+        "Emily Richardson",
+        "Lily Harrison",
+        "Ella Peterson",
+        "Lucy Edwards",
+        "Isabella Moore",
+        "Hannah Lewis",
+        "Victoria Russell",
+        "Monica Davidson",
     };
 }
