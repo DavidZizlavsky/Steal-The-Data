@@ -1,6 +1,9 @@
 # Steal The Data
 Hra o stahování dat (transmission) zákazníků v kavárně a následnému přeprodávání jejich osobních informací
 
+## Git repozitář
+https://github.com/DavidZizlavsky/Steal-The-Data
+
 ## Použité zdroje
 - Unity
 - Blender
