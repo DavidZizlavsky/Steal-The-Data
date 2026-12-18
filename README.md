@@ -19,3 +19,5 @@ https://github.com/DavidZizlavsky/Steal-The-Data
 - [Correct by DRAGON-STUDIO](https://pixabay.com/sound-effects/technology-correct-472358/)
 - [Toilet Flushing by freesound_community](https://pixabay.com/sound-effects/household-toilet-flushing-7059/)
 - [Gray painted background](https://www.magnific.com/free-photo/gray-painted-background_4640662.htm#fromView=keyword&page=1&position=0&uuid=2f79f59f-400b-4011-aa9e-3948a9ca1385&track=ais_hybrid&query=Grey+wallpaper)
+- [UX Flat Icon] (https://assetstore.unity.com/packages/2d/gui/icons/ux-flat-icons-free-202525)
+- [Game Input Controller Icons] (https://assetstore.unity.com/packages/2d/gui/icons/game-input-controller-icons-free-285953)

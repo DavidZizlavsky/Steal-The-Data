@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class Task : MonoBehaviour
 {
 
+    private Customer target;
     public TMP_Text targetName;
     public TMP_Text desc;
     public TMP_InputField input;
@@ -28,6 +29,7 @@ public class Task : MonoBehaviour
 
     public void SetTarget(Customer target)
     {
+        this.target = target;
         TaskInfo taskInfo = target.GetTaskInfo();
 
         targetName.text = target.GetCustomerName();
@@ -49,4 +51,6 @@ public class Task : MonoBehaviour
             }
         });
     }
+
+    public Customer GetTarget() => target;
 }

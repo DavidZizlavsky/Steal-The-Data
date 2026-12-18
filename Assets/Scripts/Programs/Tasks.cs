@@ -1,20 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Tasks : Program
 {
-    private List<Task> tasks;
+    private Dictionary<string, Task> tasks = new();
 
     public GameObject prefabParent;
     public GameObject taskPrefab;
-
-    void Start()
-    {
-        tasks = new List<Task>();
-    }
-
     private Coroutine updateCoroutine;
+
+    void Start() {}
+
 
     protected override void OnOpen()
     {
@@ -36,10 +34,12 @@ public class Tasks : Program
             updateCoroutine = null;
         }
 
-        tasks.ForEach(task =>
+        foreach (var task in tasks.Values)
         {
-            if(task != null) Destroy(task.gameObject);
-        });
+            if (task != null) Destroy(task.gameObject);
+        }
+
+        tasks.Clear();
     }
 
     private IEnumerator UpdateTasks()
@@ -53,20 +53,34 @@ public class Tasks : Program
 
     public void GenerateTasks()
     {
-        tasks.ForEach(task =>
-        {
-            if (task != null) Destroy(task.gameObject);
-        });
+        var customers = CustomerManager.Instance.GetCustomers().Where(customer => !Player.Instance.HasComletedTask(customer)).ToList();
 
-        tasks.Clear();
+        HashSet<string> activeIps = new HashSet<string>(customers.Select(customer => customer.GetDeviceInfo().IpAddress));
 
-        foreach (var customer in CustomerManager.Instance.GetCustomers())
+        foreach (var entry in tasks.ToList())
         {
-            if (Player.Instance.HasComletedTask(customer)) continue;
+            if (activeIps.Contains(entry.Key)) continue;
+            if (entry.Value != null) Destroy(entry.Value.gameObject);
+            tasks.Remove(entry.Key);
+        }
+
+        foreach (var customer in customers)
+        {
+            string ip = customer.GetDeviceInfo().IpAddress;
+
+            if (tasks.TryGetValue(ip, out Task existingTask) && existingTask != null)
+            {
+                existingTask.SetTarget(customer);
+                continue;
+            }
+
+            tasks.Remove(ip);
+
             GameObject gameObjectTask = Instantiate(taskPrefab, prefabParent.transform);
             Task task = gameObjectTask.GetComponent<Task>();
+
             task.SetTarget(customer);
-            tasks.Add(task);
+            tasks.Add(ip, task);
         }
     }
 }
